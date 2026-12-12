@@ -1,0 +1,28 @@
+AssaultCube: replace glReadPixels depth readback with CPU ray for crosshair target.
+GLES/gl4es on Mali cannot read back GL_DEPTH_COMPONENT reliably, so worldpos
+was wrong and shots missed bots (no hitsound). camdir comes from the modelview
+matrix (readmatrices); intersectgeometry shortens the ray to first map contact.
+
+diff --git a/source/src/rendergl.cpp b/source/src/rendergl.cpp
+index d9f60a9..c09565d 100644
+--- a/source/src/rendergl.cpp
++++ b/source/src/rendergl.cpp
+@@ -1003,11 +1003,13 @@ float depthcorrect(float d)
+ 
+ void readdepth(int w, int h, vec &pos)
+ {
+-    glReadPixels(w/2, h/2, 1, 1, GL_DEPTH_COMPONENT, GL_FLOAT, &cursordepth);
+-    vec screen(0, 0, depthcorrect(cursordepth)*2 - 1);
+-    vec4 world;
+-    invmvpmatrix.transform(screen, world);
+-    pos = vec(world.x, world.y, world.z).div(world.w);
++    // PortMaster/GLES fix: glReadPixels(GL_DEPTH_COMPONENT) is not reliable
++    // through gl4es on Mali (GLES has no depth readback), which made the
++    // crosshair target wrong and shooting impossible. Compute the target
++    // with a CPU ray along the camera direction instead; intersectgeometry
++    // shortens it to the first map contact, same as the original code did.
++    cursordepth = 0.9f;
++    pos = vec(camdir).mul(1024).add(camera1->o);
+     intersectgeometry(camera1->o, pos);
+ }
+ 

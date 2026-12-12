@@ -1,0 +1,33 @@
+# AssaultCube twin-stick mapping for gptokeyb
+# Left stick: move (WASD). Right stick: aim (mouse).
+# RT fire, LT alt-fire, A jump, B crouch, X reload, Y previous weapon,
+# L1 quick grenade, R1 secondary weapon, Start menu (Esc),
+# Select scoreboard (Tab), D-pad menu navigation.
+# Tune aim speed with mouse_scale (smaller = faster) if needed.
+back = tab
+start = esc
+a = space
+b = leftshift
+x = r
+y = q
+l1 = g
+l2 = mouse_right
+r1 = 2
+r2 = mouse_left
+l3 = "
+r3 = "
+up = up
+down = down
+left = left
+right = right
+left_analog_up = w
+left_analog_down = s
+left_analog_left = a
+left_analog_right = d
+right_analog_up = mouse_movement_up
+right_analog_down = mouse_movement_down
+right_analog_left = mouse_movement_left
+right_analog_right = mouse_movement_right
+deadzone_triggers = 3000
+mouse_scale = 2560
+mouse_delay = 10

@@ -1,0 +1,7 @@
+AssaultCube: allow building without X11 (PortMaster/KMSDRM has no X server).
+The only X11 use is an optional pointer-grab workaround in main.cpp.
+Change the three guards in source/src/main.cpp from
+    #ifdef SDL_VIDEO_DRIVER_X11
+to
+    #if defined(SDL_VIDEO_DRIVER_X11) && !defined(AC_NO_X11)
+and compile with -DAC_NO_X11. No behaviour change on KMSDRM.

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./AssaultCube.sh</path>
+    <name>AssaultCube</name>
+    <desc>AssaultCube is a free, open-source first-person shooter based on the Cube engine. Fast, lightweight and fun: play deathmatch, team deathmatch, capture the flag and more against bots offline, or join online servers over Wi-Fi. Personal learning port with Spanish menus and twin-stick controls.</desc>
+    <releasedate>20261211T000000</releasedate>
+    <developer>AssaultCube Team</developer>
+    <publisher>AssaultCube Team</publisher>
+    <genre>Action FPS</genre>
+    <image>./assaultcube/cover.png</image>
+  </game>
+</gameList>

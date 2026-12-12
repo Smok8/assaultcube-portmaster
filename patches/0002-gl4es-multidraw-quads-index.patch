@@ -1,0 +1,13 @@
+diff --git a/src/gl/drawing.c b/src/gl/drawing.c
+index b3de0a9..0707f68 100644
+--- a/src/gl/drawing.c
++++ b/src/gl/drawing.c
+@@ -860,7 +860,7 @@ void APIENTRY_GL4ES gl4es_glMultiDrawArrays(GLenum mode, const GLint *firsts, co
+                     }
+                     indfirst = realfirst;
+                     GLushort *p = indices;
+-                    for (int k=0, j=indfirst; k+3<indcnt; k+=4, k+=4) {
++                    for (int k=0, j=indfirst; k+3<indcnt; k+=4, j+=4) {
+                             *(p++) = j + 0;
+                             *(p++) = j + 1;
+                             *(p++) = j + 2;

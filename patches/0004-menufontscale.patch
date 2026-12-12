@@ -1,0 +1,72 @@
+--- a/source/src/menus.cpp
++++ b/source/src/menus.cpp
+@@ -149,12 +149,51 @@
+ 
+ extern void *scoremenu;
+ 
++// PortMaster menu-font fix: on small handheld screens (640x480) the menu
++// font renders at ~8.5px because the HUD projection maps 2*VIRTH=3600
++// virtual units onto the panel height, and there is no font-scale setting
++// (in fontchar() the glyph size is both the texture crop and the drawn
++// size). Instead, rendermenu() narrows the projection around the screen
++// centre by menufontscale percent, so only the menu grows (150 = x1.5,
++// ~13px) and HUD/gameplay are untouched. The score menu keeps the original
++// projection: its table is wide and would clip. There is no absolute
++// cursor to remap; menu navigation is key-based and mouse motion only
++// rotates the camera. Long menus page with fewer items per page so a full
++// page still fits the visible height (see menupagesize()).
++VARP(menufontscale, 100, 150, 200);
++
++static bool menuscaled(const gmenu *m) { return m != (const gmenu *)scoremenu && menufontscale != 100; }
++
++static int menupagesize(int hitems, bool scaled)
++{
++    int pagesize = MAXMENU - hitems;
++    if(scaled && menufontscale > 100)
++    {
++        int step = (FONTH*5)/4;
++        int fit = int(2*VIRTH / (menufontscale/100.0f) / step) - 4 - hitems;
++        pagesize = min(pagesize, max(fit, 4));
++    }
++    return max(pagesize, 1);
++}
++
+ void rendermenu()
+ {
+     if(curmenu != scoremenu) setscope(false);
+     gmenu &m = *curmenu;
+     m.refresh();
++    bool scaled = menuscaled(curmenu);
++    if(scaled)
++    {
++        float s = menufontscale/100.0f;
++        glLoadIdentity();
++        glOrtho(VIRTW - VIRTW/s, VIRTW + VIRTW/s, VIRTH + VIRTH/s, VIRTH - VIRTH/s, -1, 1);
++    }
+     m.render();
++    if(scaled)
++    {
++        glLoadIdentity();
++        glOrtho(0, VIRTW*2, VIRTH*2, 0, -1, 1);
++    }
+ }
+ 
+ void mitem::render(int x, int y, int w)
+@@ -1157,7 +1196,7 @@
+ 
+     if(isdown)
+     {
+-        int pagesize = MAXMENU - curmenu->headeritems();
++        int pagesize = menupagesize(curmenu->headeritems(), menuscaled(curmenu));
+ 
+         switch(code)
+         {
+@@ -1478,7 +1517,7 @@
+     }
+     if(synctabs) text_startcolumns();
+     loopv(items) w = max(w, items[i]->width());
+-    int pagesize = MAXMENU - hitems,
++    int pagesize = menupagesize(hitems, menuscaled(this)),
+         offset = menusel - (menusel%pagesize),
+         mdisp = min(items.length(), pagesize),
+         cdisp = min(items.length()-offset, pagesize),
