@@ -8,7 +8,7 @@ AssaultCube es un FPS libre y de código abierto sobre el motor Cube: partidas r
 
 *Captura de AssaultCube en partida contra bots (vía [GamingOnLinux](https://www.gamingonlinux.com/2021/05/classic-freeware-shooter-assaultcube-is-making-a-comeback/)).*
 
-## Qué trae este port (v4)
+## ✨ Qué trae este port (v4)
 
 - 🇪🇸 **Menús en español** (~570 etiquetas traducidas; originales en inglés conservados)
 - 🎮 **Controles twin-stick**: stick izquierdo para moverse, derecho para apuntar
@@ -18,7 +18,7 @@ AssaultCube es un FPS libre y de código abierto sobre el motor Cube: partidas r
 - 🤖 Partidas contra bots sin conexión; online por Wi-Fi pendiente de verificar en hardware
 - 📈 Hasta 60 fps según número de bots en la RG40XX H
 
-## Controles
+## 🎮 Controles
 
 | Mando | Acción |
 |---|---|
@@ -38,7 +38,7 @@ AssaultCube es un FPS libre y de código abierto sobre el motor Cube: partidas r
 
 > En los menús se elige con el cursor del stick derecho y RT; la A no selecciona.
 
-## Instalación del paquete
+## 📦 Instalación del paquete
 
 1. Copia `assaultcube-portmaster-v4.zip` sin descomprimir a `/userdata/roms/ports/autoinstall/`
 2. Abre PortMaster para que lo instale
@@ -54,14 +54,14 @@ Hashes del paquete v4 para verificar tu copia:
 - SHA-256: `5a3d767c4227066b99c4a7341daaccfbc07e7a265730e94a780a0e8e99ea6611`
 - MD5: `2f6da2d71bcd65828965dbacf943fac2`
 
-## Limitaciones conocidas
+## ⚠️ Limitaciones conocidas
 
 - Online aún sin probar en hardware (el master server responde; falta la prueba real)
 - Segfault de gl4es al salir del juego (no bloqueante, la configuración se guarda)
 - Algunos textos del HUD están en el código C++ y siguen en inglés
 - Probado en RG40XX H con Knulli; otros dispositivos/firmwares sin probar
 
-## Cómo se hizo
+## 🛠️ Cómo se hizo
 
 - [`COMO-SE-HIZO.md`](COMO-SE-HIZO.md) — resumen y dónde tocar para afinar
 - [`BUILD.md`](BUILD.md) — compilación reproducible completa
@@ -70,6 +70,6 @@ Hashes del paquete v4 para verificar tu copia:
 - [`config-es/`](config-es/) — menús en español
 - [`port/`](port/) — lanzador, mapeo de mando, `port.json` y `gameinfo.xml`
 
-## Créditos
+## 🙏 Créditos
 
 Port de **Smok**, como proyecto de aprendizaje. AssaultCube es obra de sus autores; este port no tiene afiliación con el proyecto oficial.
