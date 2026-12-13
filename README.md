@@ -4,6 +4,10 @@ Port de aprendizaje de **AssaultCube** para consolas portátiles Linux con PortM
 
 AssaultCube es un FPS libre y de código abierto sobre el motor Cube: partidas rápidas contra bots o en línea, mapas pequeños y acción directa. Web oficial: https://assault.cubers.net
 
+![AssaultCube en juego](https://uploads.golmedia.net/uploads/articles/article_media/2417323671622033532gol1.jpg)
+
+*Captura de AssaultCube en partida contra bots (vía [GamingOnLinux](https://www.gamingonlinux.com/2021/05/classic-freeware-shooter-assaultcube-is-making-a-comeback/)).*
+
 ## Qué trae este port (v4)
 
 - 🇪🇸 **Menús en español** (~570 etiquetas traducidas; originales en inglés conservados)
