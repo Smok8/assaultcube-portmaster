@@ -1,7 +1,12 @@
 # AssaultCube → PortMaster (aarch64): cómo se construyó
 
-Port personal de aprendizaje para Smok (RG40XX H / H700, Knulli/ROCKNIX).
-Nada de esto se ha publicado ni subido a ningún sitio.
+Port personal de aprendizaje de Smok (RG40XX H / H700, Knulli). Diario
+técnico cronológico: las secciones 1-10 son la build inicial (con sus
+pendientes de entonces, ya resueltos después), la 11-13 los arreglos a
+base de logs en hardware y la 14 el estado confirmado. La versión
+ordenada y reproducible es `COMO-SE-HIZO.md`. Este repo publica parches,
+traducción y documentación; el paquete jugable no va aquí (licencia de
+assets, abajo).
 
 **Licencias.** El motor de AssaultCube es código abierto (licencia tipo zlib,
 ver `port/assaultcube/licenses/`). Los recursos del juego (mapas, texturas,
@@ -169,7 +174,9 @@ Se tradujeron solo las etiquetas visibles de `config/menus.cfg`,
 (`newmenu`/`showmenu`), comandos, variables ni mapas. Verificado: mismo
 número de líneas y mismos destinos `showmenu` que los originales, que se
 conservan en `config/en/` para poder volver. `menus_edit.cfg`,
-`menus_licenses.cfg` y `menus_auth.cfg` quedan en inglés, igual que los
+`menus_licenses.cfg` y `menus_auth.cfg` quedan en inglés (en
+`config-es/` van incluidos tal cual, para que el conjunto sea el del
+paquete), igual que los
 mensajes del HUD metidos en el código C++ y algunos títulos de submenú
 (el nombre del menú hace de título en CubeScript).
 
@@ -241,7 +248,7 @@ X recargar, Y arma anterior, L1 granada rápida, R1 arma secundaria,
 Start menú (Esc), Select marcador (Tab), cruceta para menús.
 `mouse_scale = 6144` (menor = mira más rápida), ajustable.
 
-## 10. Verificación local y pendiente en hardware
+## 10. Verificación local y pendiente en hardware (histórico, v1)
 
 Verificado aquí: compilación nativa y aarch64 limpias, `file`/`readelf`
 del binario (ARM aarch64, sin X11), gl4es aarch64, traducción sin tocar
@@ -300,7 +307,7 @@ Destinos en la consola: `AssaultCube.sh` va a `/userdata/roms/ports/` y las
 dos librerías a `/userdata/roms/ports/assaultcube/gl4es.aarch64/`
 (sustituyendo las anteriores; conviene guardar copia de las viejas).
 
-Pendiente de confirmar en hardware: si el mundo se ve sólido con fix-v7,
+Pendiente entonces de confirmar en hardware (confirmado después, §12): si el mundo se ve sólido con fix-v7,
 queda cerrado y hay que meter librería y lanzador en el paquete. Si sigue
 corrupto, probar el lanzador fallback y enviar el `log.txt` (ahora incluye el
 banner de gl4es con el backend GLES usado). Si sale pantalla negra o no
@@ -356,15 +363,15 @@ paquete. Verificado: 2.360 entradas, `testzip` limpio, 48.451.797 bytes,
 SHA-256 `374df6a62dca54267f48b2064e7156a7422f131502aa7adcd2857143dd56b94e`,
 binario ELF ARM aarch64 stripped sin X11, `bash -n` del lanzador correcto.
 
-Pendiente de confirmación en hardware: que los disparos a bots registren
+Pendiente entonces de confirmación en hardware (confirmado: v3 100 % jugable): que los disparos a bots registren
 (sonido de impacto y bajas), fps con los ajustes fix-v9 según número de
 bots, y el online. La fuente del menú sigue pequeña en 4:3 y el segfault
 de gl4es al salir tras guardar config sigue abierto.
 
-## 13. Fuente del menú ×1,5 y paquete v4 de prueba (2026-12-12)
+## 13. Fuente del menú ×1,5 y paquete v4 (2026-12-12)
 
 La v3 quedó confirmada en hardware (100 % jugable, bots incluidos) y
-compartida con amigos; la v4 es una build de prueba solo con la fuente del
+compartida con amigos; la v4 es la build con la fuente del
 menú más grande, pedida el 2026-12-11. Análisis previo en `FUENTE-MENU.md`.
 
 Parche `patches/0004-menufontscale.patch` (sobre `source/src/menus.cpp`,
@@ -412,7 +419,28 @@ binario ELF ARM aarch64 stripped sin X11 (NEEDED idénticos a la v3),
 `menufontscale` presente en el binario, bits de ejecución preservados,
 `bash -n` del lanzador correcto.
 
-Pendiente de confirmación en hardware: legibilidad del menú a ×1,5,
-ajustes con sliders sin recorte lateral, menús largos paginando bien
-(ajustes, lista de servidores), fondo y flechas de página dentro de
-pantalla, y si 150 se pasa de ancho en algún menú (probar 125).
+Confirmado en hardware el mismo día: la fuente ×1,5 se ve mejor y la v4
+quedó como versión actual, compartida por Telegram y con repo y release
+v4 en GitHub (notas y huellas; el zip jugable no va en el repo por la
+licencia de assets).
+
+## 14. Estado confirmado y pendientes reales
+
+- ✅ v4 jugable en RG40XX H/Knulli: bots registrando impactos, menús
+  principales en español (~570 etiquetas; editor, licencias,
+  autenticación, algunos títulos y parte del HUD en inglés), fuente del
+  menú ×1,5, hasta 60 fps según bots (35-40 con muchos).
+- 🌐 Online por Wi-Fi sin probar en hardware: el cliente es el completo
+  y el servidor maestro responde, pero no hay prueba real desde la
+  consola. No darlo por funcionando hasta probarlo.
+- 🐛 Segfault de gl4es al salir, no bloqueante (la configuración se
+  guarda antes), sin cazar todavía.
+- Otros dispositivos/firmwares sin probar. En ROCKNIX/H700, Panfrost
+  ofrece OpenGL nativo y convendría probar sin gl4es.
+- `port.json` lleva `version: 4` fijo: es la versión del esquema de
+  PortMaster (máximo 4), no la del paquete; la versión del paquete va
+  en el nombre del zip. Subirlo hace que el autoinstall rechace el zip
+  sin extraer nada (lección de Hedgewars v3.1/v5/v6).
+- La receta SDL de este lanzador (depth 16, stencil 0, sin pedir perfil
+  ni versión de contexto, gl4es parcheado) se reutilizó después en
+  Hedgewars y resolvió el arranque de OpenArena en la misma Mali-G31.
