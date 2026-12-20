@@ -1,5 +1,10 @@
 # 🎯 AssaultCube para PortMaster
 
+📸 **Capturas del port (640×480):**
+
+![Portada](screenshots/cover.png)
+![En juego](screenshots/screenshot.png)
+
 Port de aprendizaje de **AssaultCube 1.3.0.2** para consolas portátiles
 Linux con PortMaster, probado en una **Anbernic RG40XX H** (Allwinner
 H700, Mali-G31, 1 GB RAM, 640×480, Knulli).
